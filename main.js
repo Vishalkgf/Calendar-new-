@@ -6,7 +6,8 @@ let login_account_deta = {
   password: '224466',
   email_id: 'vishalahirwarguna123@gmail.com',
   language: 'hindi',
-  theme: 'dark2'
+  theme: 'dark2',
+  user_img: '/profile.jpg',
 }
 
 let all_accounts = [
@@ -17,7 +18,7 @@ let all_accounts = [
   email_id: 'vishalahirwarguna123@gmail.com',
   language: 'hindi',
   theme: 'dark',
-  user_dp:'/profile.jpg',
+  user_img: '/profile.jpg',
 },
 {
   id: '2',
@@ -25,15 +26,18 @@ let all_accounts = [
   password: 'passwjhjk44',
   email_id: 'hgfhjvb527@gmail.com',
   language: 'english',
-  theme: 'dark2'
+  theme: 'dark2',
+  user_img: '/profile.jpg',
+  
 },
 {
   id: '3',
-  name: 'gfakdh ',
+  name: 'gfakdh',
   password: 'kjkje',
-  email_id: 'kj;rekoitu ',
+  email_id: 'kjrekoitu',
   language: 'hindi',
-  theme: 'dark2'
+  theme: 'dark2',
+  user_img: '/profile.jpg',
 }, ]
 
 var deta = [
@@ -603,8 +607,7 @@ let theme_deta = [
   color: " #FFB811",
   shadow: "#C9C9C985",
   hover: "#BCBCBCDB"
-},
-{
+}, {
   name: "dark2",
   bgc: "#000000",
   bgchover: "#3E82DEC7",
@@ -630,7 +633,7 @@ function themes(value) {
   document.documentElement.style.setProperty('--shadow', theme
     .shadow);
   document.documentElement.style.setProperty('--hover', theme.hover);
-  console.log('theme = '+theme.name)
+  console.log('theme = ' + theme.name)
   update_deta()
 }
 
@@ -662,9 +665,12 @@ function login_save() {
   let id = login_account_deta.id
   let password = login_account_deta.password
   let email = login_account_deta.email_id
+  let user_image = login_account_deta.user_img
+  
   localStorage.setItem('user_id', id)
   localStorage.setItem('user_password', password)
   localStorage.setItem('user_email', email)
+  localStorage.setItem('user_img', user_image)
 }
 
 function login() {
@@ -689,3 +695,28 @@ function login() {
 
 //document.getElementById('login_email').value='hjjdkd';
 //login()
+
+function login_update() {
+  let user_img = Array.from(document.getElementsByClassName(
+    'user_img'))
+  let user_name = Array.from(document.getElementsByClassName(
+    'user_name'))
+  let user_id = Array.from(document.getElementsByClassName('user_id'))
+  let user_email = Array.from(document.getElementsByClassName('user_email'))
+
+  let user_deta = login_account_deta
+  user_img.forEach((e) => {
+    e.src = user_deta.user_img
+  })
+  user_name.forEach((e) => {
+    e.innerText = user_deta.name
+  })
+  user_id.forEach((e) => {
+    e.innerText = user_deta.id
+  })
+user_email.forEach((e) => {
+  e.innerText = user_deta.email_id
+})
+}
+
+login_update()

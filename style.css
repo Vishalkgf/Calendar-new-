@@ -97,8 +97,8 @@ body {
    background-color: var(--bgchover);
    color: var(--color);
 }
-
-.navbox .userdiv .logo_img {
+.user_img,
+.navbox .userdiv .user_img {
    width: 70px;
    height: 70px;
    border-radius: 100%;
@@ -147,7 +147,6 @@ body {
 .navbox div :last-child {
    position: absolute;
    right: 20px;
-   margin-bottom: 20px;
 }
 
 .search_box {
