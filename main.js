@@ -1,12 +1,40 @@
 console.log("calender");
 
-let login_account_deta ={ id: '1', name: 'vishal ahirwar ', password: '224466',email_id: 'vishalahirwarguna123@gmail.com', language: 'hindi',    theme: 'dark2'}
+let login_account_deta = {
+  id: '1',
+  name: 'vishal ahirwar ',
+  password: '224466',
+  email_id: 'vishalahirwarguna123@gmail.com',
+  language: 'hindi',
+  theme: 'dark2'
+}
 
-let all_accounts=[
-  { id: '1', name: 'vishal ahirwar ', password: '626949',email_id: 'vishalahirwarguna123@gmail.com', language: 'hindi',    theme: 'dark2'},
-  { id: '2', name: 'dark web ', password: 'passwjhjk44',email_id: 'hgfhjvb527@gmail.com', language: 'english',    theme: 'dark2'},
-  { id: '3', name: 'gfakdh ', password: 'kjkje',email_id: 'kj;rekoitu ', language: 'hindi',    theme: 'dark2'},
-]
+let all_accounts = [
+{
+  id: '1',
+  name: 'vishal ahirwar ',
+  password: '626949',
+  email_id: 'vishalahirwarguna123@gmail.com',
+  language: 'hindi',
+  theme: 'dark',
+  user_dp:'/profile.jpg',
+},
+{
+  id: '2',
+  name: 'dark web ',
+  password: 'passwjhjk44',
+  email_id: 'hgfhjvb527@gmail.com',
+  language: 'english',
+  theme: 'dark2'
+},
+{
+  id: '3',
+  name: 'gfakdh ',
+  password: 'kjkje',
+  email_id: 'kj;rekoitu ',
+  language: 'hindi',
+  theme: 'dark2'
+}, ]
 
 var deta = [
   /*{
@@ -602,7 +630,7 @@ function themes(value) {
   document.documentElement.style.setProperty('--shadow', theme
     .shadow);
   document.documentElement.style.setProperty('--hover', theme.hover);
-  console.log(theme.name)
+  console.log('theme = '+theme.name)
   update_deta()
 }
 
@@ -618,22 +646,46 @@ function loded_f() {
   inter_deta_change('days')
   themes()
 }
-localStorage.setItem('user_id', '123456')
-localStorage.setItem('user_password', '123456')
-localStorage.setItem('user_email', '123456')
 
 function check_login() {
   let check_id = localStorage.getItem('user_id');
   if (check_id) {
     
+  } else {
+    console.log('not any login account')
   }
-  console.log(check_id)
 }
 check_login()
 //divtoggle('navbox')
 
-function login(){
+function login_save() {
+  let id = login_account_deta.id
+  let password = login_account_deta.password
+  let email = login_account_deta.email_id
+  localStorage.setItem('user_id', id)
+  localStorage.setItem('user_password', password)
+  localStorage.setItem('user_email', email)
+}
+
+function login() {
   let email = document.getElementById('login_email').value;
   let password = document.getElementById('login_password').value;
-  console.log(email,password)
+  let em = all_accounts.filter(r => r.email_id == email);
+  let ps = all_accounts.filter(r => r.password == password)
+  if (em.length == 1) {
+    if (ps.length == 1) {
+      login_account_deta = em[0];
+      login_save()
+      alert('login successfully')
+    } else {
+      alert('password check')
+      return
+    }
+  } else {
+    alert('check_id')
+    return
+  }
 }
+
+//document.getElementById('login_email').value='hjjdkd';
+//login()
