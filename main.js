@@ -2,7 +2,7 @@ console.log("calender");
 
 let login_account_deta = {
   id: '1',
-  name: 'vishal ahirwar ',
+  name: 'vishal ahirwar',
   password: '224466',
   email_id: 'vishalahirwarguna123@gmail.com',
   language: 'hindi',
@@ -46,6 +46,7 @@ var deta = [
     days: null,
     time: { h: 0, m: 0 },
     sound: "",
+    specialdate:"",
     msg: "meditation",
     id: 'hsjsbv'
   },*/
@@ -213,6 +214,14 @@ function Createdaydeta(d, m, y) {
       day = String(day);
       if (e.days == day || e.days == '7') {
         create_msgbox(e.msg, 1, e.id, 'day')
+      }
+    }
+  })
+  deta.forEach((e) => {
+    if (e.specialdate) {
+      let y = d + m;
+      if (e.specialdate == y) {
+        create_msgbox(e.msg, 1, e.id, 'special date')
       }
     }
   })
@@ -386,6 +395,34 @@ function notebooks(d_t_d) {
       }, 100)
     }
   }
+  if (d_t_d == 'DDMM') {
+    let fulldate = notebooks_date_time_type.split('-');
+    let fulldateDD = fulldate[2];
+    let fulldateMM = fulldate[1];
+    let msgtext = notebooks_msg;
+    if (fulldate == "") {
+      alert('date is not set');
+    } else {
+      if (notebooks_msg == "") {
+        alert('please type notes');
+        return
+      } else {
+        deta.push({
+          specialdate: fulldateDD + fulldateMM,
+          msg: msgtext,
+          id: note_id,
+          catagary: 'specialdate'
+        });
+        console.log(deta)
+        update_deta()
+        alert('set successfull')
+      }
+      setTimeout(() => {
+        local_connect()
+        divtoggle('not_tab')
+      }, 100)
+    }
+  }
   notebook_clear()
 }
 
@@ -393,7 +430,8 @@ function inter_deta_change(d_t_d) {
   let notebooks_input_type = document.getElementById(
     "notebooks_date_time")
   let select_day = document.getElementById('select_day');
-  let not_tab_save_btn = document.getElementById('not_tab_save_btn');
+  let not_tab_save_btn = document.getElementById(
+    'not_tab_save_btn');
   
   if (d_t_d == "date") {
     select_day.value = null;
@@ -414,6 +452,10 @@ function inter_deta_change(d_t_d) {
     notebooks_input_type.value = 0;
     notebooks_input_type.classList.add('none');
     select_day.classList.remove('none');
+  }
+  if (d_t_d == 'DDMM') {
+    not_tab_save_btn.setAttribute("onclick", "notebooks('DDMM')");
+    
   }
 }
 
@@ -504,10 +546,14 @@ function note_edit(note_id) {
 //remove_note()
 
 function get_random_id(length) {
-  let a = ["a", "b", "c", "d", "f", "g", "h", "i", "j", "k", "l", "m",
-    "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
-    "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M",
-    "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
+  let a = ["a", "b", "c", "d", "f", "g", "h", "i", "j", "k", "l",
+    "m",
+    "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y",
+    "z",
+    "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L",
+    "M",
+    "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y",
+    "Z",
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9
   ]
   let id = "";
@@ -629,10 +675,12 @@ function themes(value) {
   document.documentElement.style.setProperty('--bgc', theme.bgc);
   document.documentElement.style.setProperty('--bgchover', theme
     .bgchover);
-  document.documentElement.style.setProperty('--color', theme.color);
+  document.documentElement.style.setProperty('--color', theme
+    .color);
   document.documentElement.style.setProperty('--shadow', theme
     .shadow);
-  document.documentElement.style.setProperty('--hover', theme.hover);
+  document.documentElement.style.setProperty('--hover', theme
+    .hover);
   console.log('theme = ' + theme.name)
   update_deta()
 }
@@ -651,9 +699,19 @@ function loded_f() {
 }
 
 function check_login() {
-  let check_id = localStorage.getItem('user_id');
-  if (check_id) {
-    
+  let user_email = localStorage.getItem('user_email');
+  let password = localStorage.getItem('user_password');
+  
+  let em = all_accounts.filter(r => r.email_id == user_email);
+  if (user_email) {
+    if (em.length == 1) {
+      let ps = all_accounts.filter(r => r.password == password)
+      if (ps.length == 1) {
+        console.log('login successfully')
+        login_account_deta = em[0];
+        
+      }
+    }
   } else {
     console.log('not any login account')
   }
@@ -701,9 +759,11 @@ function login_update() {
     'user_img'))
   let user_name = Array.from(document.getElementsByClassName(
     'user_name'))
-  let user_id = Array.from(document.getElementsByClassName('user_id'))
-  let user_email = Array.from(document.getElementsByClassName('user_email'))
-
+  let user_id = Array.from(document.getElementsByClassName(
+    'user_id'))
+  let user_email = Array.from(document.getElementsByClassName(
+    'user_email'))
+  
   let user_deta = login_account_deta
   user_img.forEach((e) => {
     e.src = user_deta.user_img
@@ -714,9 +774,9 @@ function login_update() {
   user_id.forEach((e) => {
     e.innerText = user_deta.id
   })
-user_email.forEach((e) => {
-  e.innerText = user_deta.email_id
-})
+  user_email.forEach((e) => {
+    e.innerText = user_deta.email_id
+  })
 }
 
 login_update()
