@@ -219,7 +219,11 @@ function Createdaydeta(d, m, y) {
   })
   deta.forEach((e) => {
     if (e.specialdate) {
-      let y = d + m;
+       if (m < 10) {
+         m = "0" + m;
+       }
+      let y = d +''+ m;
+      console.log(y)
       if (e.specialdate == y) {
         create_msgbox(e.msg, 1, e.id, 'special date')
       }
@@ -516,6 +520,10 @@ function myalldeta_view(type) {
     a = deta.filter(deta => deta.days)
     catagary = 'day';
   }
+  if (type == 'specialdate') {
+    a = deta.filter(deta => deta.days)
+    catagary = 'specialdate';
+  }
   for (var i = 0; i < a.length; i++) {
     create_msgbox(a[i].msg, 2, a[i].id, catagary);
   }
@@ -709,7 +717,7 @@ function check_login() {
       if (ps.length == 1) {
         console.log('login successfully')
         login_account_deta = em[0];
-        
+        login_update()
       }
     }
   } else {
@@ -740,6 +748,7 @@ function login() {
     if (ps.length == 1) {
       login_account_deta = em[0];
       login_save()
+      login_update()
       alert('login successfully')
     } else {
       alert('password check')
@@ -763,6 +772,9 @@ function login_update() {
     'user_id'))
   let user_email = Array.from(document.getElementsByClassName(
     'user_email'))
+  let user_password = Array.from(document.getElementsByClassName(
+    'user_password'))
+  
   
   let user_deta = login_account_deta
   user_img.forEach((e) => {
@@ -776,6 +788,9 @@ function login_update() {
   })
   user_email.forEach((e) => {
     e.innerText = user_deta.email_id
+  })
+  user_password.forEach((e) => {
+    e.innerText = user_deta.password
   })
 }
 
