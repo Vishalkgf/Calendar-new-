@@ -101,7 +101,8 @@
       <p onclick="myalldeta_view('date')">date</p>
       <p onclick="myalldeta_view('time')">time </p>
       <p onclick="myalldeta_view('days')">daye </p>
-      <p onclick="myalldeta_view('specialdate')">DDMM </p>
+      <p onclick="myalldeta_view('DD')">DD </p>
+      <p onclick="myalldeta_view('DDMM')">DDMM </p>
       <p><i class="fa fa-filter"></i>filters</p>
     </div>
     <div id="msgbox_container2" class="msgbox_container">
@@ -149,7 +150,8 @@
       <p onclick="inter_deta_change('days')">days</p>
       <p onclick="inter_deta_change('time')">time</p>
       <p onclick="inter_deta_change('date')">date</p>
-      <p onclick="inter_deta_change('DDMM')">specialdate</p>
+      <p onclick="inter_deta_change('DD')">DD</p>
+      <p onclick="inter_deta_change('DDMM')">DD-MM</p>
     </div>
     <div style="justify-content: center;">
       <input id="notebooks_date_time" type="date" class="none"
@@ -290,11 +292,15 @@
       <p onclick=")">home</p>
       <p onclick="divtoggle('search_box')">search</p>
       <p onclick="themes('next')">theme</p>
-      <p>my all deta</p>
-      <p>setting</p>
-      <p>login</p>
-      <p>about</p>
+      <p onclick="divtoggle('mydetaview')">my all deta</p>
+      <p onclick="divtoggle('settings_box')">setting</p>
+      <p onclick="divtoggle('login_div')">login</p>
+      <p onclick="divtoggle('#')">about</p>
     </div>
+<div class="downloders">
+  <img onclick="a_link('#')" src="" alt="play store" />
+  <img onclick="a_link('#')" src="" alt="download" />
+</div>
     <div class="follow_us">
       <i onclick="a_link('https://www.instagram.com/vishal_ahirwar_guna?utm_source=qr&avpt=MWNuaWhtazc0dGNqcA==')"  class="fa fa-instagram"></i>
       <i onclick="a_link('https://www.facebook.com/share/1FBFy9b4Uf/')" class="fa fa-facebook-official"></i>
@@ -305,6 +311,29 @@
   <div class="add_note_btn" onclick="divtoggle('not_tab')">
     <i class=" fa fa-plus-circle"></i>
   </div>
+  <script>
+    // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAIhVbVOe0hqbIKgmlKEuC81Q5lwMuVhGg",
+  authDomain: "plan-it-1791e.firebaseapp.com",
+  projectId: "plan-it-1791e",
+  storageBucket: "plan-it-1791e.firebasestorage.app",
+  messagingSenderId: "319889324748",
+  appId: "1:319889324748:web:a3f2b067cb41344b532069",
+  measurementId: "G-TN1BFBLV6F"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+  </script>
   <!---
   fa fa-android
   fa fa-angle-double-right

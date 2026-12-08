@@ -18,27 +18,36 @@ let all_accounts = [
   email_id: 'vishalahirwarguna123@gmail.com',
   language: 'hindi',
   theme: 'dark',
-  user_img: '/profile.jpg',
+  user_img: 'https://images.unsplash.com/photo-1795736322569-4b3dfbe79144?q=80&w=1315&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
 },
+
 {
   id: '2',
   name: 'dark web ',
-  password: 'passwjhjk44',
-  email_id: 'hgfhjvb527@gmail.com',
+  password: '2',
+  email_id: '2',
   language: 'english',
   theme: 'dark2',
-  user_img: '/profile.jpg',
+  user_img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
   
 },
 {
   id: '3',
   name: 'gfakdh',
-  password: 'kjkje',
-  email_id: 'kjrekoitu',
+  password: '3',
+  email_id: '3',
   language: 'hindi',
   theme: 'dark2',
-  user_img: '/profile.jpg',
-}, ]
+  user_img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+}, 
+  /*
+  https://images.unsplash.com/photo-1754638142257-54a140a1c852?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+  https://images.unsplash.com/photo-1612638714844-ffd4cdf655c6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+  https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+  https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+  https://plus.unsplash.com/premium_photo-1661751776826-0ac0ed5b8424?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+  */
+]
 
 var deta = [
   /*{
@@ -46,7 +55,7 @@ var deta = [
     days: null,
     time: { h: 0, m: 0 },
     sound: "",
-    specialdate:"",
+    DDMM:"",
     msg: "meditation",
     id: 'hsjsbv'
   },*/
@@ -196,8 +205,6 @@ function Createdaydeta(d, m, y) {
   if (d < 10) {
     d = "0" + d;
   }
-  let date_p = document.getElementById("select_date");
-  date_p.innerText = "" + d + "/" + m + "/" + y + "";
   deta.forEach((e) => {
     if (e.date) {
       if (e.date.d == d) {
@@ -217,18 +224,24 @@ function Createdaydeta(d, m, y) {
       }
     }
   })
-  deta.forEach((e) => {
-    if (e.specialdate) {
-       if (m < 10) {
-         m = "0" + m;
-       }
-      let y = d +''+ m;
-      console.log(y)
-      if (e.specialdate == y) {
-        create_msgbox(e.msg, 1, e.id, 'special date')
-      }
-    }
-  })
+  if (m < 10) {
+    m = "0" + m;
+  }
+  let DD = deta.filter(r => r.DD == d)
+  for (var i = 0; i < DD.length; i++) {
+    create_msgbox(DD[i].msg, 1, DD[i].id, DD[i]
+      .catagary)
+  }
+  
+  let DDMM = d + '' + m;
+  let DD_MM = deta.filter(r => r.DDMM==DDMM)
+  for (var i = 0; i < DD_MM.length; i++) {
+    create_msgbox(DD_MM[i].msg, 1, DD_MM[i].id, DD_MM[i]
+      .catagary)
+  }
+  
+  let date_p = document.getElementById("select_date");
+  date_p.innerText = "" + d + "/" + m + "/" + y + "";
 }
 
 
@@ -298,7 +311,9 @@ function daylistening() {
       if (e.innerText < 10) {
         dd = "0" + e.innerText;
       }
-      console.log(dd)
+      if (view_month < 10) {
+        view_month = "0" + view_month;
+      }
       let date = "" + view_year +
         '-' + view_month + '-' + dd + "";
       document.getElementById(
@@ -412,10 +427,37 @@ function notebooks(d_t_d) {
         return
       } else {
         deta.push({
-          specialdate: fulldateDD + fulldateMM,
+          DDMM: fulldateDD + fulldateMM,
           msg: msgtext,
           id: note_id,
-          catagary: 'specialdate'
+          catagary: 'DDMM'
+        });
+        console.log(deta)
+        update_deta()
+        alert('set successfull')
+      }
+      setTimeout(() => {
+        local_connect()
+        divtoggle('not_tab')
+      }, 100)
+    }
+  }
+  if (d_t_d == 'DD') {
+    let fulldate = notebooks_date_time_type.split('-');
+    let fulldateDD = fulldate[2];
+    let msgtext = notebooks_msg;
+    if (fulldate == "") {
+      alert('date is not set');
+    } else {
+      if (notebooks_msg == "") {
+        alert('please type notes');
+        return
+      } else {
+        deta.push({
+          DD: fulldateDD,
+          msg: msgtext,
+          id: note_id,
+          catagary: 'DD'
         });
         console.log(deta)
         update_deta()
@@ -459,7 +501,9 @@ function inter_deta_change(d_t_d) {
   }
   if (d_t_d == 'DDMM') {
     not_tab_save_btn.setAttribute("onclick", "notebooks('DDMM')");
-    
+  }
+  if (d_t_d == 'DD') {
+    not_tab_save_btn.setAttribute("onclick", "notebooks('DD')");
   }
 }
 
@@ -503,29 +547,26 @@ function myalldeta_view(type) {
   clear_msgbox_container(2)
   type = type;
   let a
-  let catagary
   if (type == 'all') {
     a = deta.filter(deta => deta);
-    catagary = 'all';
   }
   if (type == 'date') {
     a = deta.filter(deta => deta.date)
-    catagary = 'date';
   }
   if (type == 'time') {
     a = deta.filter(deta => deta.time)
-    catagary = 'time';
   }
   if (type == 'days') {
     a = deta.filter(deta => deta.days)
-    catagary = 'day';
   }
-  if (type == 'specialdate') {
+  if (type == 'DD') {
+    a = deta.filter(deta => deta.DD)
+  }
+  if (type == 'DDMM') {
     a = deta.filter(deta => deta.days)
-    catagary = 'specialdate';
   }
   for (var i = 0; i < a.length; i++) {
-    create_msgbox(a[i].msg, 2, a[i].id, catagary);
+    create_msgbox(a[i].msg, 2, a[i].id, a[i].catagary);
   }
 }
 

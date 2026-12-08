@@ -587,6 +587,8 @@ body {
    gap: 10px;
    height: 60px;
    align-items: center;
+   width: 100%;
+   overflow: scroll;
 }
 
 .mydeta_view_div .category p {
