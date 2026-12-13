@@ -754,6 +754,7 @@ document.onloadstart = loded_f();
 
 function loded_f() {
   Createdaydeta(todaydate, month, year)
+check_login()
   inter_deta_change('days')
   themes()
 }
@@ -793,7 +794,6 @@ function check_login() {
     console.log('not any login account')
   }
 }
-check_login()
 //divtoggle('navbox')
 
 function login_save() {
