@@ -14,15 +14,16 @@
 <body>
   <nav id="home" class="navbar">
     <i onclick="divtoggle('navbox')" class="fa fa-bars"></i>
-    <img src="/logo.png" />
+    <img class="logo_img" src="/logo.png" />
     <p> plan it </p>
     <input type="search" class="none" placeholder="search">
     <i class="fa fa-search search_i"
       onclick="divtoggle('search_box')"></i>
-    <span onclick="divtoggle('login_div')">
+    <span id="login_navbtn" class="login_navbtn" onclick="divtoggle('login_div')">
       <i onclick="" class=" fa fa-user-circle-o"></i>
       <p>login</p>
     </span>
+      <img id="navbar_user_dp" class="user_img none" src="" alt="" onclick="divtoggle('navbox')"/>
   </nav>
   <div id="search_box" class="search_box none">
     <nav class="nav">
@@ -37,14 +38,13 @@
       
       
     </div>
-
   </div>
   <div class="navbox none" id="navbox">
     <div>
       <i onclick="divtoggle('navbox')"
         class="fa fa-close navbox_btn"></i>
     </div>
-    <span class="userdiv">
+    <span id="userdiv" class="userdiv none">
       <img src="profile.jpg" class="user_img">
       <span class="user_details">
         <p class="user_name">user name</p>
@@ -254,7 +254,7 @@
     </div>
     <div>
       <p>language</p>
-      <p>English</p>
+      <p class="user_language">English</p>
     </div>
     <div>
       <p>my deta</p>
@@ -265,7 +265,7 @@
       <p>about</p>
     </div>
     <div>
-      <p>login/logout</p>
+      <p onclick="logout()">login/logout</p>
     </div>
     <div onclick="deletemydeta()">
       <p style="color: #FF8E20">delete my deta </p>
@@ -274,17 +274,24 @@
       <p style="color: red">my account deleted</p>
     </div>
   </div>
-  <div id="login_div" class="login_div none">
+  <div id="login_div" class="login_div">
     <i class="close_btn fa fa-close"
       onclick="divtoggle('login_div')"></i>
+    <img src="logo.png" alt="" />
     <p class="log_p">login</p>
     <div class="log_input_div">
       <input type="email" name="" id="login_email" value=""
         placeholder="user or email id" required />
-      <input type="password" name="" id="login_password" value="" required
-        placeholder="password" />
-      <button class="submit_btn" type="submit" onclick="login()">submit</button>
+      <input type="password" name="" id="login_password" value=""
+        required placeholder="password" />
+      <button id="submit_btn" class="submit_btn" type="submit"
+        onclick="login()">submit</button>
     </div>
+  <div class="links">
+    <p>create account</p>
+    <p onclick="login_page_change('find_id')">find id</p>
+    <p onclick="login_page_change('login')">login id</p>
+  </div>
   </div>
   <footer class="footer">
     <h4>Calender</h4>
@@ -297,21 +304,25 @@
       <p onclick="divtoggle('login_div')">login</p>
       <p onclick="divtoggle('#')">about</p>
     </div>
-<div class="downloders">
-  <img onclick="a_link('#')" src="" alt="play store" />
-  <img onclick="a_link('#')" src="" alt="download" />
-</div>
+    <div class="downloders">
+      <img onclick="a_link('#')" src="" alt="play store" />
+      <img onclick="a_link('#')" src="" alt="download" />
+    </div>
     <div class="follow_us">
-      <i onclick="a_link('https://www.instagram.com/vishal_ahirwar_guna?utm_source=qr&avpt=MWNuaWhtazc0dGNqcA==')"  class="fa fa-instagram"></i>
-      <i onclick="a_link('https://www.facebook.com/share/1FBFy9b4Uf/')" class="fa fa-facebook-official"></i>
-      <i onclick="a_link('https://api.whatsapp.com/send?phone=916269499857&text=kese%ho%20vishal')" class="fa fa-whatsapp"></i>
-      <i class="fa fa-google"></i>
+      <i onclick="a_link('https://www.instagram.com/vishal_ahirwar_guna?utm_source=qr&avpt=MWNuaWhtazc0dGNqcA==')"
+        class="fa fa-instagram"></i>
+      <i onclick="a_link('https://www.facebook.com/share/1FBFy9b4Uf/')"
+        class="fa fa-facebook-official"></i>
+      <i onclick="a_link('https://api.whatsapp.com/send?phone=916269499857&text=kese%ho%20vishal')"
+        class="fa fa-whatsapp"></i>
+      <i onclick="a_link('https://google.com')" class="fa fa-google"></i>
     </div>
   </footer>
   <div class="add_note_btn" onclick="divtoggle('not_tab')">
     <i class=" fa fa-plus-circle"></i>
   </div>
   <script>
+    /*
     // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
@@ -333,6 +344,7 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
+*/
   </script>
   <!---
   fa fa-android

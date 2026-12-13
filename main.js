@@ -11,35 +11,36 @@ let login_account_deta = {
 }
 
 let all_accounts = [
-{
-  id: '1',
-  name: 'vishal ahirwar ',
-  password: '626949',
-  email_id: 'vishalahirwarguna123@gmail.com',
-  language: 'hindi',
-  theme: 'dark',
-  user_img: 'https://images.unsplash.com/photo-1795736322569-4b3dfbe79144?q=80&w=1315&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-},
-
-{
-  id: '2',
-  name: 'dark web ',
-  password: '2',
-  email_id: '2',
-  language: 'english',
-  theme: 'dark2',
-  user_img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+  {
+    id: '1',
+    name: 'vishal ahirwar ',
+    password: '626949',
+    email_id: 'vishalahirwarguna123@gmail.com',
+    language: 'hindi',
+    theme: 'dark',
+    user_img: 'https://images.unsplash.com/photo-1795736322569-4b3dfbe79144?q=80&w=1315&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+  },
   
-},
-{
-  id: '3',
-  name: 'gfakdh',
-  password: '3',
-  email_id: '3',
-  language: 'hindi',
-  theme: 'dark2',
-  user_img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-}, 
+  {
+    id: '2',
+    name: 'dark web ',
+    password: '2',
+    email_id: '2',
+    language: 'english',
+    theme: 'dark2',
+    user_img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    deta: '',
+    
+  },
+  {
+    id: '3',
+    name: 'gfakdh',
+    password: '3',
+    email_id: '3',
+    language: 'hindi',
+    theme: 'dark2',
+    user_img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+  },
   /*
   https://images.unsplash.com/photo-1754638142257-54a140a1c852?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
   https://images.unsplash.com/photo-1612638714844-ffd4cdf655c6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
@@ -57,7 +58,7 @@ var deta = [
     sound: "",
     DDMM:"",
     msg: "meditation",
-    id: 'hsjsbv'
+    id: 'hsjsbv',
   },*/
 ]
 
@@ -234,7 +235,7 @@ function Createdaydeta(d, m, y) {
   }
   
   let DDMM = d + '' + m;
-  let DD_MM = deta.filter(r => r.DDMM==DDMM)
+  let DD_MM = deta.filter(r => r.DDMM == DDMM)
   for (var i = 0; i < DD_MM.length; i++) {
     create_msgbox(DD_MM[i].msg, 1, DD_MM[i].id, DD_MM[i]
       .catagary)
@@ -242,6 +243,7 @@ function Createdaydeta(d, m, y) {
   
   let date_p = document.getElementById("select_date");
   date_p.innerText = "" + d + "/" + m + "/" + y + "";
+  
 }
 
 
@@ -308,14 +310,16 @@ function daylistening() {
       //console.log(view_year+'-'+view_month+'-'+e.innerText)
       inter_deta_change('date')
       let dd = e.innerText;
+      let mm = view_month;
+      let yy = view_year;
       if (e.innerText < 10) {
         dd = "0" + e.innerText;
       }
-      if (view_month < 10) {
-        view_month = "0" + view_month;
+      if (mm < 10) {
+        mm = "0" + mm;
       }
-      let date = "" + view_year +
-        '-' + view_month + '-' + dd + "";
+      let date = "" + yy +
+        '-' + mm + '-' + dd + "";
       document.getElementById(
         "notebooks_date_time").value = date;
       
@@ -501,9 +505,16 @@ function inter_deta_change(d_t_d) {
   }
   if (d_t_d == 'DDMM') {
     not_tab_save_btn.setAttribute("onclick", "notebooks('DDMM')");
+      notebooks_input_type.setAttribute('type', 'date');
+    notebooks_input_type.classList.remove('none');
+    select_day.classList.add('none');
+
   }
   if (d_t_d == 'DD') {
     not_tab_save_btn.setAttribute("onclick", "notebooks('DD')");
+    notebooks_input_type.setAttribute('type', 'date');
+    notebooks_input_type.classList.remove('none');
+    select_day.classList.add('none');
   }
 }
 
@@ -666,7 +677,7 @@ function select_date_change(back_next) {
       d++;
     }
   }
-  console.log(d, m, y)
+  //console.log(d, m, y)
   Createdaydeta(d, m, y)
 }
 
@@ -747,10 +758,27 @@ function loded_f() {
   themes()
 }
 
+
+function login_page_change(type) {
+ let login_div = document.getElementById('login_div')
+ let log_p=login_div.getElementsByClassName('log_p')[0];
+ let email = document.getElementById('login_email');
+ let mobie = document.getElementById('login_password');
+  let submit_btn = document.getElementById('submit_btn');
+console.log(login)
+if (type=='find_id') {
+log_p.innerText='find account'
+ email.placeholder='Email id'
+ mobie.type='number'
+ mobie.placeholder='Mobile number'
+ submit_btn.innerText='FIND'
+ submit_btn.setAttribute('onclick',"login_page_change('find_id')")
+}
+}
+//login_page_change('find_id')
 function check_login() {
   let user_email = localStorage.getItem('user_email');
   let password = localStorage.getItem('user_password');
-  
   let em = all_accounts.filter(r => r.email_id == user_email);
   if (user_email) {
     if (em.length == 1) {
@@ -789,7 +817,7 @@ function login() {
     if (ps.length == 1) {
       login_account_deta = em[0];
       login_save()
-      login_update()
+      check_login()
       alert('login successfully')
     } else {
       alert('password check')
@@ -815,8 +843,12 @@ function login_update() {
     'user_email'))
   let user_password = Array.from(document.getElementsByClassName(
     'user_password'))
-  
-  
+  let user_language = Array.from(document.getElementsByClassName(
+    'user_language'))
+  divtoggle('login_div','close')
+  divtoggle('login_navbtn','close')
+  divtoggle('navbar_user_dp','open')
+  divtoggle('userdiv','open')
   let user_deta = login_account_deta
   user_img.forEach((e) => {
     e.src = user_deta.user_img
@@ -833,6 +865,15 @@ function login_update() {
   user_password.forEach((e) => {
     e.innerText = user_deta.password
   })
+  user_language.forEach((e) => {
+    e.innerText = user_deta.language
+  })
+  
 }
 
-login_update()
+//login_update()
+
+function logout() {
+  localStorage.clear()
+  a_link('')
+}
