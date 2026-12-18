@@ -10,45 +10,6 @@ let login_account_deta = {
   user_img: '/profile.jpg',
 }
 
-let all_accounts = [
-  {
-    id: '1',
-    name: 'vishal ahirwar ',
-    password: '626949',
-    email_id: 'vishalahirwarguna123@gmail.com',
-    language: 'hindi',
-    theme: 'dark',
-    user_img: 'https://images.unsplash.com/photo-1795736322569-4b3dfbe79144?q=80&w=1315&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-  },
-  
-  {
-    id: '2',
-    name: 'dark web ',
-    password: '2',
-    email_id: '2',
-    language: 'english',
-    theme: 'dark2',
-    user_img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-    deta: '',
-    
-  },
-  {
-    id: '3',
-    name: 'gfakdh',
-    password: '3',
-    email_id: '3',
-    language: 'hindi',
-    theme: 'dark2',
-    user_img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-  },
-  /*
-  https://images.unsplash.com/photo-1754638142257-54a140a1c852?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-  https://images.unsplash.com/photo-1612638714844-ffd4cdf655c6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-  https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-  https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-  https://plus.unsplash.com/premium_photo-1661751776826-0ac0ed5b8424?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-  */
-]
 
 var deta = [
   /*{
@@ -56,7 +17,8 @@ var deta = [
     days: null,
     time: { h: 0, m: 0 },
     sound: "",
-    DDMM:"",
+    DD:"01",
+    DDMM:"0112",
     msg: "meditation",
     id: 'hsjsbv',
   },*/
@@ -84,7 +46,6 @@ function local_connect() {
     console.log("deta set setting", deta)
   }
   if (theme_true) {
-    console.log(theme_true)
     theme_index = Number(theme_true);
   }
 }
@@ -505,10 +466,10 @@ function inter_deta_change(d_t_d) {
   }
   if (d_t_d == 'DDMM') {
     not_tab_save_btn.setAttribute("onclick", "notebooks('DDMM')");
-      notebooks_input_type.setAttribute('type', 'date');
+    notebooks_input_type.setAttribute('type', 'date');
     notebooks_input_type.classList.remove('none');
     select_day.classList.add('none');
-
+    
   }
   if (d_t_d == 'DD') {
     not_tab_save_btn.setAttribute("onclick", "notebooks('DD')");
@@ -722,6 +683,14 @@ let theme_deta = [
   hover: "#77ADFF"
 }]
 
+function get_theme_value(value) {
+  for (var i = 0; i < theme_deta.length; i++) {
+    if (theme_deta[i].name == value) {
+      return i
+    }
+  }
+}
+
 function themes(value) {
   let length = theme_deta.length;
   if (value == 'next') {
@@ -754,27 +723,45 @@ document.onloadstart = loded_f();
 
 function loded_f() {
   Createdaydeta(todaydate, month, year)
-check_login()
+  check_login()
   inter_deta_change('days')
   themes()
 }
 
 
 function login_page_change(type) {
- let login_div = document.getElementById('login_div')
- let log_p=login_div.getElementsByClassName('log_p')[0];
- let email = document.getElementById('login_email');
- let mobie = document.getElementById('login_password');
+  let login_div = document.getElementById('login_div')
+  let log_p = login_div.getElementsByClassName('log_p')[0];
+  let email = document.getElementById('login_email');
+  let mobie = document.getElementById('login_password');
   let submit_btn = document.getElementById('submit_btn');
-console.log(login)
-if (type=='find_id') {
-log_p.innerText='find account'
- email.placeholder='Email id'
- mobie.type='number'
- mobie.placeholder='Mobile number'
- submit_btn.innerText='FIND'
- submit_btn.setAttribute('onclick',"login_page_change('find_id')")
+  console.log(login)
+  if (type == 'find_id') {
+    log_p.innerText = 'find account'
+    email.placeholder = 'Email id'
+    mobie.type = 'number'
+    mobie.placeholder = 'Mobile number'
+    submit_btn.innerText = 'FIND'
+    submit_btn.setAttribute('onclick', "login_page_change('find_id')")
+  }
+if (type=='login') {
+  log_p.innerText = 'login account'
+    email.placeholder = 'Email id '
+    mobie.type = 'password'
+    mobie.placeholder = 'password'
+    submit_btn.innerText = 'login'
+    submit_btn.setAttribute('onclick', "login()")
 }
+if (type=='create_account') {
+  log_p.innerText = 'create account'
+    email.placeholder = 'Enter Email id '
+    mobie.type = 'number'
+    mobie.placeholder = 'number '
+    submit_btn.innerText = 'create' 
+    submit_btn.setAttribute('onclick', "login()")
+}
+
+
 }
 //login_page_change('find_id')
 function check_login() {
@@ -845,11 +832,12 @@ function login_update() {
     'user_password'))
   let user_language = Array.from(document.getElementsByClassName(
     'user_language'))
-  divtoggle('login_div','close')
-  divtoggle('login_navbtn','close')
-  divtoggle('navbar_user_dp','open')
-  divtoggle('userdiv','open')
+  divtoggle('login_div', 'close')
+  divtoggle('login_navbtn', 'close')
+  divtoggle('navbar_user_dp', 'open')
+  divtoggle('userdiv', 'open')
   let user_deta = login_account_deta
+  theme_index = get_theme_value(user_deta.theme)
   user_img.forEach((e) => {
     e.src = user_deta.user_img
   })

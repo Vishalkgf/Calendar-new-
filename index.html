@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>calender</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="shortcut icon" type="image/x-icon" href="/logo.png">
+  <link rel="shortcut icon" type="image/x-icon" href="https://images.unsplash.com/photo-1795736322569-4b3dfbe79144?q=80&w=1315&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
@@ -19,11 +19,13 @@
     <input type="search" class="none" placeholder="search">
     <i class="fa fa-search search_i"
       onclick="divtoggle('search_box')"></i>
-    <span id="login_navbtn" class="login_navbtn" onclick="divtoggle('login_div')">
+    <span id="login_navbtn" class="login_navbtn"
+      onclick="divtoggle('login_div')">
       <i onclick="" class=" fa fa-user-circle-o"></i>
       <p>login</p>
     </span>
-      <img id="navbar_user_dp" class="user_img none" src="" alt="" onclick="divtoggle('navbox')"/>
+    <img id="navbar_user_dp" class="user_img none" src="" alt=""
+      onclick="divtoggle('navbox')" />
   </nav>
   <div id="search_box" class="search_box none">
     <nav class="nav">
@@ -116,6 +118,10 @@
         </div>
       </div>
     </div>
+  </div>
+  <div class="btn_box">
+    <span onclick="divtoggle('calander')">calendar</span>
+    <span onclick="divtoggle('todayalertmsgcontener')">day box</span>
   </div>
   <div class="calander" id="calander">
     <div class="change">
@@ -287,11 +293,11 @@
       <button id="submit_btn" class="submit_btn" type="submit"
         onclick="login()">submit</button>
     </div>
-  <div class="links">
-    <p>create account</p>
-    <p onclick="login_page_change('find_id')">find id</p>
-    <p onclick="login_page_change('login')">login id</p>
-  </div>
+    <div class="links">
+      <p onclick="login_page_change('find_id')">find id</p>
+      <p onclick="login_page_change('login')">login id</p>
+      <p onclick="login_page_change('create_account)">create account</p>
+    </div>
   </div>
   <footer class="footer">
     <h4>Calender</h4>
@@ -315,37 +321,20 @@
         class="fa fa-facebook-official"></i>
       <i onclick="a_link('https://api.whatsapp.com/send?phone=916269499857&text=kese%ho%20vishal')"
         class="fa fa-whatsapp"></i>
-      <i onclick="a_link('https://google.com')" class="fa fa-google"></i>
+      <i onclick="a_link('https://google.com')"
+        class="fa fa-google"></i>
     </div>
   </footer>
   <div class="add_note_btn" onclick="divtoggle('not_tab')">
     <i class=" fa fa-plus-circle"></i>
   </div>
-  <script>
-    /*
-    // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyAIhVbVOe0hqbIKgmlKEuC81Q5lwMuVhGg",
-  authDomain: "plan-it-1791e.firebaseapp.com",
-  projectId: "plan-it-1791e",
-  storageBucket: "plan-it-1791e.firebasestorage.app",
-  messagingSenderId: "319889324748",
-  appId: "1:319889324748:web:a3f2b067cb41344b532069",
-  measurementId: "G-TN1BFBLV6F"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-*/
-  </script>
+  
+  
+  
+  
+  
+  
+  
   <!---
   fa fa-android
   fa fa-angle-double-right
@@ -497,6 +486,7 @@ fa fa-trash
   
   
   --->
+  <script src="/accounts.js"></script>
   <script src="main.js"></script>
 </body>
 

@@ -190,7 +190,14 @@ body {
    border-radius: 5px;
    background-color: var(--hover);
 }
-
+.btn_box span {
+   border: 1px solid var(--shadow);
+   border-radius: 10px;
+   padding: 2px;
+   padding-left: 10px;
+   padding-right: 10px;
+   font-size: 15px;
+}
 .calander {
    width: 90%;
    height: fit-content;
