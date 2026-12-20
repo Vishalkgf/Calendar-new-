@@ -1,15 +1,17 @@
 console.log("calender");
 
 let login_account_deta = {
-  id: '1',
-  name: 'vishal ahirwar',
-  password: '224466',
+  id: '2',
+  name: '2',
+  password: '626949',
   email_id: 'vishalahirwarguna123@gmail.com',
   language: 'hindi',
   theme: 'dark2',
   user_img: '/profile.jpg',
+  deta: ''
 }
 
+let login_true = false;
 
 var deta = [
   /*{
@@ -24,6 +26,8 @@ var deta = [
   },*/
 ]
 
+
+
 let language = [
   { name: "hindi" }
 ]
@@ -36,11 +40,20 @@ let setting_deta = [
 function update_deta() {
   localStorage.setItem('myappdeta', JSON.stringify(deta));
   localStorage.setItem('theme_index', theme_index)
+  if (login_true) {
+    get_set_account_deta(login_account_deta.id, deta)
+  }
+  localStorage.setItem('all_accounts', JSON.stringify(all_accounts));
 }
 
 function local_connect() {
   let deta_true = localStorage.getItem('myappdeta')
+  let all_accounts_true = localStorage.getItem('all_accounts')
   let theme_true = localStorage.getItem('theme_index')
+  if (all_accounts_true) {
+    all_accounts = JSON.parse(all_accounts_true)
+    console.log('all_accounts', all_accounts)
+  }
   if (deta_true) {
     deta = JSON.parse(localStorage.getItem('myappdeta'))
     console.log("deta set setting", deta)
@@ -49,6 +62,7 @@ function local_connect() {
     theme_index = Number(theme_true);
   }
 }
+
 local_connect()
 
 
@@ -735,7 +749,6 @@ function login_page_change(type) {
   let email = document.getElementById('login_email');
   let mobie = document.getElementById('login_password');
   let submit_btn = document.getElementById('submit_btn');
-  console.log(login)
   if (type == 'find_id') {
     log_p.innerText = 'find account'
     email.placeholder = 'Email id'
@@ -744,40 +757,45 @@ function login_page_change(type) {
     submit_btn.innerText = 'FIND'
     submit_btn.setAttribute('onclick', "login_page_change('find_id')")
   }
-if (type=='login') {
-  log_p.innerText = 'login account'
+  if (type == 'login') {
+    log_p.innerText = 'login account'
     email.placeholder = 'Email id '
     mobie.type = 'password'
     mobie.placeholder = 'password'
     submit_btn.innerText = 'login'
     submit_btn.setAttribute('onclick', "login()")
-}
-if (type=='create_account') {
-  log_p.innerText = 'create account'
+  }
+  if (type == 'create_account') {
+    log_p.innerText = 'create account'
     email.placeholder = 'Enter Email id '
-    mobie.type = 'number'
-    mobie.placeholder = 'number '
-    submit_btn.innerText = 'create' 
-    submit_btn.setAttribute('onclick', "login()")
-}
-
-
+    mobie.type = 'password'
+    mobie.placeholder = 'create password '
+    submit_btn.innerText = 'create'
+    submit_btn.setAttribute('onclick', 'create_acc()')
+  }
+  
+  
 }
 //login_page_change('find_id')
 function check_login() {
   let user_email = localStorage.getItem('user_email');
   let password = localStorage.getItem('user_password');
-  let em = all_accounts.filter(r => r.email_id == user_email);
+  let em = null
+  if (all_accounts == null) {} else {
+    em = all_accounts.filter(r => r.email_id == user_email);
+  }
   if (user_email) {
     if (em.length == 1) {
       let ps = all_accounts.filter(r => r.password == password)
       if (ps.length == 1) {
         console.log('login successfully')
         login_account_deta = em[0];
+        login_true = true
         login_update()
       }
     }
   } else {
+    login_true = false
     console.log('not any login account')
   }
 }
@@ -798,21 +816,28 @@ function login_save() {
 function login() {
   let email = document.getElementById('login_email').value;
   let password = document.getElementById('login_password').value;
-  let em = all_accounts.filter(r => r.email_id == email);
-  let ps = all_accounts.filter(r => r.password == password)
-  if (em.length == 1) {
-    if (ps.length == 1) {
-      login_account_deta = em[0];
-      login_save()
-      check_login()
-      alert('login successfully')
+  let em = null;
+  let ps = false;
+  if (all_accounts == null) {
+    alert('create account')
+  } else {
+    em = all_accounts.filter(r => r.email_id == email)
+   console.log(em.password) 
+    if (em.length == 1) {
+      if (ps.length == 1) {
+        login_account_deta = em[0];
+        login_save()
+        check_login()
+        themes()
+        alert('login successfully')
+      } else {
+        alert('password check')
+        return
+      }
     } else {
-      alert('password check')
+      alert('this email id not register')
       return
     }
-  } else {
-    alert('check_id')
-    return
   }
 }
 
@@ -838,6 +863,9 @@ function login_update() {
   divtoggle('userdiv', 'open')
   let user_deta = login_account_deta
   theme_index = get_theme_value(user_deta.theme)
+  if (login_account_deta.deta) {
+    deta = JSON.parse(login_account_deta.deta)
+  }
   user_img.forEach((e) => {
     e.src = user_deta.user_img
   })
@@ -862,6 +890,47 @@ function login_update() {
 //login_update()
 
 function logout() {
-  localStorage.clear()
+  localStorage.setItem('myappdeta', JSON.stringify([]));
+  localStorage.setItem('user_id', '')
+  localStorage.setItem('user_password', '')
+  localStorage.setItem('user_email', '')
+  localStorage.setItem('user_img', '')
   a_link('')
 }
+
+function get_set_account_deta(user_id, data) {
+  let user = all_accounts.find(r => r.id == user_id)
+  user.deta = JSON.stringify(data)
+}
+
+
+function create_acc() {
+  let email = document.getElementById('login_email').value;
+  let password = document.getElementById('login_password').value;
+  let valid = all_accounts.filter(e => e.email_id == email)
+  if (valid.length == 1) {
+    alert('email id already registered')
+    login_page_change('login')
+  } else {
+    if (password.length > 5) {
+      all_accounts.push(
+      {
+        id: 'U' + get_random_id(5),
+        name: 'user',
+        mobile_number: '',
+        password: password,
+        email_id: email,
+        language: 'english',
+        theme: 'light',
+        user_img: 'https://images.unsplash.com/photo-1795736322569-4b3dfbe79144?q=80&w=1315&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        deta: '',
+      })
+    } else {
+      alert('password minimum five letter')
+      console.log(password.lenth)
+    }
+  }
+}
+
+
+//create_acc()
