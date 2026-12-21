@@ -1,5 +1,5 @@
 let all_accounts = [
-/*  {
+/* {
     id: '1',
     name: 'vishal ahirwar ',
     mobile_number: '',

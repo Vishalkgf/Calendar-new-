@@ -817,14 +817,12 @@ function login() {
   let email = document.getElementById('login_email').value;
   let password = document.getElementById('login_password').value;
   let em = null;
-  let ps = false;
-  if (all_accounts == null) {
+  if (all_accounts.length > 1) {
     alert('create account')
   } else {
     em = all_accounts.filter(r => r.email_id == email)
-   console.log(em.password) 
     if (em.length == 1) {
-      if (ps.length == 1) {
+      if (em[0].password == password) {
         login_account_deta = em[0];
         login_save()
         check_login()
@@ -925,11 +923,14 @@ function create_acc() {
         user_img: 'https://images.unsplash.com/photo-1795736322569-4b3dfbe79144?q=80&w=1315&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
         deta: '',
       })
+      alert('create acc successful')
+      console.log(all_accounts)
     } else {
       alert('password minimum five letter')
       console.log(password.lenth)
     }
   }
+  update_deta()
 }
 
 
