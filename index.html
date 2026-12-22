@@ -15,7 +15,7 @@
   <nav id="home" class="navbar">
     <i onclick="divtoggle('navbox')" class="fa fa-bars"></i>
     <img class="logo_img" src="logo.png" />
-    <p> plan it </p>
+    <p onclick="a_link('web deta.html')"> plan it </p>
     <input type="search" class="none" placeholder="search">
     <i class="fa fa-search search_i"
       onclick="divtoggle('search_box')"></i>
@@ -264,9 +264,10 @@
     </div>
     <div>
       <p>my deta</p>
-      <p onclick="divtoggle('mydetaview') divtoggle('settings_box')">
+      <p onclick="divtoggle('mydetaview');divtoggle('settings_box')">
         view</p>
     </div>
+  <div><p>public deta </p><p>add</p></div>
     <div>
       <p>about</p>
     </div>
@@ -280,7 +281,7 @@
       <p style="color: red">my account deleted</p>
     </div>
   </div>
-  <div id="login_div" class="login_div">
+  <div id="login_div" class="login_div none">
     <i class="close_btn fa fa-close"
       onclick="divtoggle('login_div')"></i>
     <img class="" src="logo.png" alt="" />
@@ -488,6 +489,7 @@ fa fa-trash
   --->
 <script src="accounts.js"></script>
   <script src="main.js"></script>
+<script src="important date.js"></script>
 </body>
 
 </html>

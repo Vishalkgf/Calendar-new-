@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Records (Google Sheets DB)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 20px auto; padding: 0 12px; }
+    form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 16px; }
+    input, select, textarea, button { padding: 8px; font-size: 14px; }
+    textarea { grid-column: 1 / -1; min-height: 60px; resize: vertical; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+    .actions { display: flex; gap: 6px; }
+    .avatar { width: 32px; height: 32px; object-fit: cover; border-radius: 50%; }
+    #status { margin: 8px 0; color: #444; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h2>User Records (Google Sheets DB)</h2>
+  <div id="status">Ready</div>
+
+  <form id="userForm">
+    <input type="hidden" id="editId" />
+    <input type="text" id="name" placeholder="Name" required />
+    <input type="tel" id="mobile_number" placeholder="Mobile Number" required />
+    <input type="email" id="Email_id" placeholder="Email ID" required />
+    <input type="password" id="password" placeholder="Password" required />
+    <select id="language">
+      <option value="Hindi">Hindi</option>
+      <option value="English">English</option>
+    </select>
+    <select id="theme">
+      <option value="light">light</option>
+      <option value="dark">dark</option>
+    </select>
+    <input type="url" id="user_img" placeholder="User Image URL" />
+    <textarea id="deta" placeholder="deta (Extra notes / JSON data)"></textarea>
+    <button type="submit" id="saveBtn">Add User</button>
+    <button type="button" id="cancelBtn" style="display:none;">Cancel</button>
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>id</th>
+          <th>name</th>
+          <th>mobile_number</th>
+          <th>Email_id</th>
+          <th>password</th>
+          <th>language</th>
+          <th>theme</th>
+          <th>user_img</th>
+          <th>deta</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="rowsBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFuoiYjdPzjXL011oXPZkV-LS0dD8URsqQQ9vpVm8NGqKrQUjlgDOMAfaH1u7D0sPNq_oMqqss0fKkhAb5Ti6lhf9hQMNf4RPBJ1gvE8LpXLud9r0ZzF-361tgr1VkRLNbyi0LfkYGVXlgUfOT-6d-CI81GQgIbEUW3w2Zpog6OGH-oQywDXcpPH_5MfF2eI0LhQEDQHACTQMxmNwmv_jQk5whj2qzo7mObeGURvrURzQrfzL_YrD8UoFWqPnGpDBzebmA8E4faU0QNosg37DgDW_Ky4dDA&lib=MUi0bYMEkQJUJpEiqL5oDmSQb-Hb-wFGV';
+    const form = document.getElementById('userForm');
+    const rowsBody = document.getElementById('rowsBody');
+    const statusEl = document.getElementById('status');
+    const editIdEl = document.getElementById('editId');
+    const saveBtn = document.getElementById('saveBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+
+    function setStatus(msg) { statusEl.textContent = msg; }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadUsers() {
+      setStatus('Loading...');
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        if (!json.ok) return setStatus('Error: ' + json.error);
+
+        rowsBody.innerHTML = '';
+        for (const item of json.data) {
+          const tr = document.createElement('tr');
+          const imgHtml = item.user_img
+            ? `<img class="avatar" src="${escapeHtml(item.user_img)}" alt="img" />`
+            : '';
+
+          tr.innerHTML = `
+            <td>${escapeHtml(item.id)}</td>
+            <td>${escapeHtml(item.name)}</td>
+            <td>${escapeHtml(item.mobile_number)}</td>
+            <td>${escapeHtml(item.Email_id)}</td>
+            <td>${escapeHtml(item.password)}</td>
+            <td>${escapeHtml(item.language)}</td>
+            <td>${escapeHtml(item.theme)}</td>
+            <td>${imgHtml}</td>
+            <td>${escapeHtml(item.deta)}</td>
+            <td class="actions">
+              <button type="button" class="edit-btn">Edit</button>
+              <button type="button" class="del-btn">Delete</button>
+            </td>
+          `;
+
+          tr.querySelector('.edit-btn').addEventListener('click', () => startEdit(item));
+          tr.querySelector('.del-btn').addEventListener('click', () => deleteUser(item.id));
+          rowsBody.appendChild(tr);
+        }
+        setStatus(`Loaded ${json.data.length} records`);
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    function startEdit(item) {
+      editIdEl.value = item.id;
+      document.getElementById('name').value = item.name || '';
+      document.getElementById('mobile_number').value = item.mobile_number || '';
+      document.getElementById('Email_id').value = item.Email_id || '';
+      document.getElementById('password').value = item.password || '';
+      document.getElementById('language').value = item.language || 'Hindi';
+      document.getElementById('theme').value = item.theme || 'light';
+      document.getElementById('user_img').value = item.user_img || '';
+      document.getElementById('deta').value = item.deta || '';
+      saveBtn.textContent = 'Update User';
+      cancelBtn.style.display = 'inline-block';
+    }
+
+    cancelBtn.addEventListener('click', () => {
+      editIdEl.value = '';
+      form.reset();
+      saveBtn.textContent = 'Add User';
+      cancelBtn.style.display = 'none';
+    });
+
+    async function postAction(payload) {
+      setStatus('Saving...');
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Request failed');
+    }
+
+    async function deleteUser(id) {
+      if (!confirm('Delete this user record?')) return;
+      try {
+        await postAction({ action: 'delete', id });
+        await loadUsers();
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = editIdEl.value;
+      const payload = {
+        action: id ? 'update' : 'create',
+        id: id || undefined,
+        name: document.getElementById('name').value.trim(),
+        mobile_number: document.getElementById('mobile_number').value.trim(),
+        Email_id: document.getElementById('Email_id').value.trim(),
+        password: document.getElementById('password').value,
+        language: document.getElementById('language').value,
+        theme: document.getElementById('theme').value,
+        user_img: document.getElementById('user_img').value.trim(),
+        deta: document.getElementById('deta').value.trim()
+      };
+
+      try {
+        await postAction(payload);
+        cancelBtn.click();
+        await loadUsers();
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    });
+
+    loadUsers();
+  </script>
+</body>
+</html>

@@ -14,19 +14,22 @@ let login_account_deta = {
 let login_true = false;
 
 var deta = [
-  /*{
-    date: { d: 01, m: 10, y: 2026 },
-    days: null,
-    time: { h: 0, m: 0 },
-    sound: "",
-    DD:"01",
-    DDMM:"0112",
-    msg: "meditation",
-    id: 'hsjsbv',
-  },*/
+  /* {
+     date: { d: 01, m: 10, y: 2026 },
+     //days: null,
+    // time: { h: 0, m: 0 },
+     //sound: "",
+    // DD:"01",
+    // DDMM:"0112",
+     msg: "meditation",
+     id: 'hsjsbv',
+   },*/
 ]
 
-
+var public_deta=[
+  { DDMM: "2212", msg: "National Mathematics Day", id: "nmd_fixed", catagary: "national" },
+  { DDMM: "2512", msg: "Christmas Day", id: "xms_fixed", catagary: "festival" }
+]
 
 let language = [
   { name: "hindi" }
@@ -549,11 +552,12 @@ function myalldeta_view(type) {
     a = deta.filter(deta => deta.DD)
   }
   if (type == 'DDMM') {
-    a = deta.filter(deta => deta.days)
+    a = deta.filter(deta => deta.DDMM)
   }
   for (var i = 0; i < a.length; i++) {
     create_msgbox(a[i].msg, 2, a[i].id, a[i].catagary);
   }
+      console.log(a)
 }
 
 function remove_note(note_id) {
@@ -659,8 +663,8 @@ function select_date_change(back_next) {
 function deletemydeta() {
   let yn = confirm('sure delete all deta')
   if (yn) {
-    localStorage.clear();
-    deta = "";
+    deta = [];
+    update_deta()
   }
 }
 
@@ -888,13 +892,15 @@ function login_update() {
 //login_update()
 
 function logout() {
-  localStorage.setItem('myappdeta', JSON.stringify([]));
+let yy=confirm('logout')
+if (yy) {
+    localStorage.setItem('myappdeta', JSON.stringify([]));
   localStorage.setItem('user_id', '')
   localStorage.setItem('user_password', '')
   localStorage.setItem('user_email', '')
   localStorage.setItem('user_img', '')
   a_link('')
-}
+}}
 
 function get_set_account_deta(user_id, data) {
   let user = all_accounts.find(r => r.id == user_id)
@@ -933,5 +939,3 @@ function create_acc() {
   update_deta()
 }
 
-
-//create_acc()

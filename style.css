@@ -359,13 +359,14 @@ body {
 
 .msgbox .type,
 .todayalertmsgcontener .msgbox .type {
-   width: 20%;
-   min-width: 50px;
+   min-width: 20%;
+   max-width: 20%;
    display: flex;
    align-items: center;
    justify-content: center;
    color: var(--color);
    font-weight: bold;
+   font-size: 12px;
    text-transform: capitalize;
    border-right: 1px solid var(--shadow);
 }
@@ -791,6 +792,7 @@ body {
    padding-bottom: 10px;
    display: flex;
    flex-flow: column;
+   align-items: center;
    background-color: var(--bgc);
 }
 
@@ -811,6 +813,10 @@ body {
    align-items: center;
    justify-content: center;
    text-transform: lowercase;
+}
+.footer .downloders{
+   display: flex;
+   gap: 10px;
 }
 
 .footer .follow_us {
