@@ -19,7 +19,7 @@
     <input type="search" class="none" placeholder="search">
     <i class="fa fa-search search_i"
       onclick="divtoggle('search_box')"></i>
-    <span id="login_navbtn" class="login_navbtn"
+    <span id="login_navbtn" class="login_navbtn none"
       onclick="divtoggle('login_div')">
       <i onclick="" class=" fa fa-user-circle-o"></i>
       <p>login</p>
@@ -267,7 +267,10 @@
       <p onclick="divtoggle('mydetaview');divtoggle('settings_box')">
         view</p>
     </div>
-  <div><p>public deta </p><p>add</p></div>
+    <div>
+      <p>public deta </p>
+      <p>add</p>
+    </div>
     <div>
       <p>about</p>
     </div>
@@ -297,7 +300,8 @@
     <div class="links">
       <p onclick="login_page_change('find_id')">find id</p>
       <p onclick="login_page_change('login')">login id</p>
-      <p onclick="login_page_change('create_account')">create account</p>
+      <p onclick="login_page_change('create_account')">create account
+      </p>
     </div>
   </div>
   <footer class="footer">
@@ -335,161 +339,9 @@
   
   
   
-  
-  <!---
-  fa fa-android
-  fa fa-angle-double-right
-  	fa fa-angle-right
-  fa fa-backward
-  fa fa-backward
-fa fa-500px	&#xf26e;	
-fa fa-address-book	&#xf2b9;	
-fa fa-address-book-o	&#xf2ba;	
-fa fa-address-card	&#xf2bb;	
-fa fa-address-card-o	&#xf2bc;	
-fa fa-adjust	&#xf042;	
-fa fa-adn	&#xf170;	
-fa fa-align-center	&#xf037;	
-fa fa-align-justify	&#xf039;	
-fa fa-align-left	&#xf036;	
-fa fa-align-right	&#xf038;	
-fa fa-amazon	&#xf270;	
-fa fa-ambulance	&#xf0f9;	
-fa fa-american-sign-language-interpreting	&#xf2a3;	
-fa fa-anchor	&#xf13d;	
-fa fa-android	&#xf17b;	
-fa fa-angellist	&#xf209;	
-fa fa-angle-double-down	&#xf103;	
-fa fa-angle-double-left	&#xf100;	
-fa fa-angle-double-right	&#xf101;	
-fa fa-angle-double-up	&#xf102;	
-fa fa-angle-down	&#xf107;	
-fa fa-angle-left	&#xf104;	
-	&#xf105;	
-fa fa-angle-up	&#xf106;	
-fa fa-apple	&#xf179;	
-fa fa-archive	&#xf187;	
-fa fa-area-chart	&#xf1fe;	
-fa fa-arrow-circle-down	&#xf0ab;	
-fa fa-arrow-circle-left	&#xf0a8;	
-fa fa-arrow-circle-o-down	&#xf01a;	
-fa fa-arrow-circle-o-left	&#xf190;	
-fa fa-arrow-circle-o-right	&#xf18e;	
-fa fa-arrow-circle-o-up	&#xf01b;	
-fa fa-arrow-circle-right	&#xf0a9;	
-fa fa-arrow-circle-up	&#xf0aa;	
-fa fa-arrow-down	&#xf063;	
-fa fa-arrow-left	&#xf060;	
-	&#xf061;	
-fa fa-arrow-up	&#xf062;	
-fa fa-arrows	&#xf047;	
-fa fa-arrows-alt	&#xf0b2;	
-fa fa-arrows-h	&#xf07e;	
-fa fa-arrows-v	&#xf07d;	
-fa fa-asl-interpreting	&#xf2a3;	
-fa fa-assistive-listening-systems	&#xf2a2;	
-fa fa-asterisk	&#xf069;	
-fa fa-at	&#xf1fa;	
-fa fa-audio-description	&#xf29e;	
-fa fa-automobile	&#xf1b9;	
-fa fa-backward	&#xf04a;	
-fa fa-balance-scale	&#xf24e;	
-fa fa-ban	&#xf05e;	
-fa fa-bandcamp	&#xf2d5;	
-fa fa-bank	&#xf19c;	
-fa fa-bar-chart	&#xf080;	
-fa fa-bar-chart-o	&#xf080;	
-fa fa-barcode	&#xf02a;	
-fa fa-bars	&#xf0c9;	
-fa fa-bath	&#xf2cd;	
-fa fa-bathtub	&#xf2cd;	
-fa fa-battery-0	&#xf244;	
-fa fa-battery-1	&#xf243;	
-fa fa-battery-2	&#xf242;	
-fa fa-battery-3	&#xf241;	
-fa fa-battery-4	&#xf240;	
-fa fa-battery-empty	&#xf244;	
-fa fa-battery-full	&#xf240;	
-fa fa-battery-half	&#xf242;	
-fa fa-battery-quarter	&#xf243;	
-fa fa-battery-three-quarters	&#xf241;	
-fa fa-bed	&#xf236;	
-fa fa-beer	&#xf0fc;	
-fa fa-behance	&#xf1b4;	
-fa fa-behance-square	&#xf1b5;	
-fa fa-bell	&#xf0f3;	
-fa fa-bell-o	&#xf0a2;	
-fa fa-bell-slash	&#xf1f6;	
-fa fa-bell-slash-o	&#xf1f7;	
-fa fa-bicycle	&#xf206;	
-fa fa-binoculars	&#xf1e5;	
-fa fa-birthday-cake	&#xf1fd;	
-fa fa-bitbucket	&#xf171;	
-fa fa-bitbucket-square	&#xf172;	
-fa fa-bitcoin	&#xf15a;	
-fa fa-black-tie	&#xf27e;	
-fa fa-blind	&#xf29d;	
-fa fa-bluetooth	&#xf293;	
-fa fa-bluetooth-b	&#xf294;	
-fa fa-bold	&#xf032;	
-fa fa-bolt	&#xf0e7;	
-fa fa-bomb	&#xf1e2;	
-fa fa-book	&#xf02d;	
-fa fa-bookmark	&#xf02e;	
-fa fa-bookmark-o	&#xf097;	
-fa fa-braille	&#xf2a1;	
-fa fa-briefcase	&#xf0b1;	
-fa fa-btc	&#xf15a;	
-fa fa-bug	&#xf188;	
-fa fa-building	&#xf1ad;	
-fa fa-building-o	&#xf0f7;	
-fa fa-bullhorn	&#xf0a1;	
-fa fa-bullseye	&#xf140;	
-fa fa-bus	&#xf207;	
-fa fa-buysellads	&#xf20d;	
-fa fa-cab	&#xf1ba;	
-fa fa-calculator	&#xf1ec;	
-fa fa-calendar	&#xf073;	
-fa fa-calendar-check-o	&#xf274;	
-fa fa-calendar-minus-o	&#xf272;	
-fa fa-calendar-o	&#xf133;	
-fa fa-calendar-plus-o	&#xf271;	
-fa fa-calendar-times-o	
-  fa fa-check-circle
-  
-
-  	
-
-
-  fa fa-plus-circle
-  fa fa-plus-square-o
-  fa fa-rotate-right
-  fa fa-sign-in
-  fa fa-sign-out
-  fa fa-toggle-off
-  fa fa-toggle-on
-fa fa-trash
-	fa fa-trash-o
-  
- 
-  
-  
-  
-  
-  
-  
-  
-  
-  
-   
-  
-   
-  
-  
-  --->
-<script src="accounts.js"></script>
+  <script src="accounts.js"></script>
   <script src="main.js"></script>
-<script src="important date.js"></script>
+  <script src="important date.js"></script>
 </body>
 
 </html>

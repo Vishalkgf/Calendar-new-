@@ -26,10 +26,19 @@ var deta = [
    },*/
 ]
 
-var public_deta=[
-  { DDMM: "2212", msg: "National Mathematics Day", id: "nmd_fixed", catagary: "national" },
-  { DDMM: "2512", msg: "Christmas Day", id: "xms_fixed", catagary: "festival" }
-]
+var public_deta = [
+{
+  DDMM: "2212",
+  msg: "National Mathematics Day",
+  id: "nmd_fixed",
+  catagary: "national"
+},
+{
+  DDMM: "2512",
+  msg: "Christmas Day",
+  id: "xms_fixed",
+  catagary: "festival"
+}]
 
 let language = [
   { name: "hindi" }
@@ -44,7 +53,8 @@ function update_deta() {
   localStorage.setItem('myappdeta', JSON.stringify(deta));
   localStorage.setItem('theme_index', theme_index)
   if (login_true) {
-    get_set_account_deta(login_account_deta.id, deta)
+    get_set_account_deta(login_account_deta.id, deta);
+    user_update()
   }
   localStorage.setItem('all_accounts', JSON.stringify(all_accounts));
 }
@@ -54,11 +64,11 @@ function local_connect() {
   let all_accounts_true = localStorage.getItem('all_accounts')
   let theme_true = localStorage.getItem('theme_index')
   if (all_accounts_true) {
-    all_accounts = JSON.parse(all_accounts_true)
+   // all_accounts = JSON.parse(all_accounts_true)
     console.log('all_accounts', all_accounts)
   }
   if (deta_true) {
-    deta = JSON.parse(localStorage.getItem('myappdeta'))
+    //deta = JSON.parse(localStorage.getItem('myappdeta'))
     console.log("deta set setting", deta)
   }
   if (theme_true) {
@@ -557,7 +567,7 @@ function myalldeta_view(type) {
   for (var i = 0; i < a.length; i++) {
     create_msgbox(a[i].msg, 2, a[i].id, a[i].catagary);
   }
-      console.log(a)
+  console.log(a)
 }
 
 function remove_note(note_id) {
@@ -673,6 +683,9 @@ function deletemyaccount() {
   if (yn) {
     localStorage.clear();
     deta = "";
+    let id = login_account_deta.id
+    postAction({ action: 'delete', id });
+    a_link('#')
   }
 }
 
@@ -744,6 +757,7 @@ function loded_f() {
   check_login()
   inter_deta_change('days')
   themes()
+  //load_public_deta()
 }
 
 
@@ -786,7 +800,7 @@ function check_login() {
   let password = localStorage.getItem('user_password');
   let em = null
   if (all_accounts == null) {} else {
-    em = all_accounts.filter(r => r.email_id == user_email);
+    em = all_accounts.filter(r => r.Email_id == user_email);
   }
   if (user_email) {
     if (em.length == 1) {
@@ -795,7 +809,9 @@ function check_login() {
         console.log('login successfully')
         login_account_deta = em[0];
         login_true = true
+        login_save()
         login_update()
+        console.log(login_account_deta)
       }
     }
   } else {
@@ -808,7 +824,7 @@ function check_login() {
 function login_save() {
   let id = login_account_deta.id
   let password = login_account_deta.password
-  let email = login_account_deta.email_id
+  let email = login_account_deta.Email_id
   let user_image = login_account_deta.user_img
   
   localStorage.setItem('user_id', id)
@@ -821,10 +837,12 @@ function login() {
   let email = document.getElementById('login_email').value;
   let password = document.getElementById('login_password').value;
   let em = null;
-  if (all_accounts.length > 1) {
+  console.log(all_accounts)
+  if (all_accounts.length == 0) {
     alert('create account')
   } else {
-    em = all_accounts.filter(r => r.email_id == email)
+    em = all_accounts.filter(r => r.Email_id == email)
+    console.log(em)
     if (em.length == 1) {
       if (em[0].password == password) {
         login_account_deta = em[0];
@@ -878,7 +896,7 @@ function login_update() {
     e.innerText = user_deta.id
   })
   user_email.forEach((e) => {
-    e.innerText = user_deta.email_id
+    e.innerText = user_deta.Email_id
   })
   user_password.forEach((e) => {
     e.innerText = user_deta.password
@@ -886,21 +904,21 @@ function login_update() {
   user_language.forEach((e) => {
     e.innerText = user_deta.language
   })
-  
 }
 
 //login_update()
 
 function logout() {
-let yy=confirm('logout')
-if (yy) {
+  let yy = confirm('logout')
+  if (yy) {
     localStorage.setItem('myappdeta', JSON.stringify([]));
-  localStorage.setItem('user_id', '')
-  localStorage.setItem('user_password', '')
-  localStorage.setItem('user_email', '')
-  localStorage.setItem('user_img', '')
-  a_link('')
-}}
+    localStorage.setItem('user_id', '')
+    localStorage.setItem('user_password', '')
+    localStorage.setItem('user_email', '')
+    localStorage.setItem('user_img', '')
+    a_link('')
+  }
+}
 
 function get_set_account_deta(user_id, data) {
   let user = all_accounts.find(r => r.id == user_id)
@@ -911,25 +929,28 @@ function get_set_account_deta(user_id, data) {
 function create_acc() {
   let email = document.getElementById('login_email').value;
   let password = document.getElementById('login_password').value;
-  let valid = all_accounts.filter(e => e.email_id == email)
+  const payload_create = {
+    action: 'create',
+    id: get_random_id(5),
+    name: 'test',
+    mobile_number: 'mobile_number',
+    Email_id: email,
+    password: password,
+    language: 'hindi',
+    theme: 'light',
+    user_img: '',
+    deta: '[{"date":{"d":"01","m":"01","y":"2027"},"msg":"Happy new year ","id":"inRAR","catagary":"date"}]',
+  };
+  
+  let valid = all_accounts.filter(e => e.Email_id == email)
+  
   if (valid.length == 1) {
     alert('email id already registered')
     login_page_change('login')
   } else {
     if (password.length > 5) {
-      all_accounts.push(
-      {
-        id: 'U' + get_random_id(5),
-        name: 'user',
-        mobile_number: '',
-        password: password,
-        email_id: email,
-        language: 'english',
-        theme: 'light',
-        user_img: 'https://images.unsplash.com/photo-1795736322569-4b3dfbe79144?q=80&w=1315&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-        deta: '',
-      })
       alert('create acc successful')
+      postAction(payload_create)
       console.log(all_accounts)
     } else {
       alert('password minimum five letter')
@@ -939,3 +960,20 @@ function create_acc() {
   update_deta()
 }
 
+
+function user_update() {
+  // Tab to edit
+  const payload_update = {
+    action: 'update',
+    id: login_account_deta.id,
+    name: 'test',
+    mobile_number: '',
+    Email_id: login_account_deta.Email_id,
+    password: login_account_deta.password,
+    language: login_account_deta.language,
+    theme: login_account_deta.theme,
+    user_img: login_account_deta.user_img,
+    deta: JSON.stringify(deta),
+  };
+  postAction(payload_update)
+}
